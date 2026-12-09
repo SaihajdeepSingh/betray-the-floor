@@ -2,7 +2,7 @@
 
 ## Current work
 
-Mobile controls and responsive layout are IMPLEMENTED. The on-screen Pointer Events D-pad sends the same server-validated directional input as a keyboard; physical-device testing remains pending.
+Viewport-fitted desktop gameplay is IMPLEMENTED: the arena scales from available viewport height, keeping the HUD and arena in one game view. A manual browser confirmation remains pending.
 
 | Area | Status | Files |
 |---|---|---|
@@ -12,6 +12,7 @@ Mobile controls and responsive layout are IMPLEMENTED. The on-screen Pointer Eve
 | Lobby readiness feedback | IMPLEMENTED | Solo lobby announces practice readiness; player circles render only in a live round. |
 | Solo practice | VERIFIED | `npm test`: host-only solo start and no-point fall completion pass. |
 | Mobile controls/layout | IMPLEMENTED | Responsive one-column layout and touch D-pad added; manual device verification pending. |
+| Desktop viewport-fit layout | IMPLEMENTED | Arena uses viewport-height sizing to avoid in-game document scroll; manual confirmation pending. |
 | Scores/restart/disconnect | IMPLEMENTED | server/game/GameRoom.js, server/app.js |
 | Swaps/HUD/Canvas | IMPLEMENTED | GameRoom.js, client/js/renderer.js, client/js/main.js |
 | Automated tests | VERIFIED | `npm test`: 10 passed, 0 failed. |

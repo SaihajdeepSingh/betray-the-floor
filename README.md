@@ -30,6 +30,8 @@ Create a room and press **Start round** without inviting anyone. Solo practice r
 
 On a phone or tablet, the game switches to an on-screen D-pad below the arena. Hold a direction to move; releasing it stops movement. Desktop players can continue using WASD or arrow keys. For remote mobile devices, deploy to a Node.js host with WebSocket support, then open that public HTTPS URL on each device—do not use `localhost`, which only refers to the device itself.
 
+On desktop, the arena automatically scales to the available browser height so the header, whole board, and player panel fit in one game view.
+
 ## Separate devices on the same network
 
 1. Run `ipconfig` in PowerShell and find the host computer's IPv4 address (for example `192.168.1.25`).

@@ -1,0 +1,14 @@
+/* Desktop game view: reserve space for the header so the full arena is always playable. */
+@media (min-width: 761px) {
+  .app { padding: 1.25rem 0; }
+  .game { height: calc(100dvh - 2.5rem); grid-template-rows: auto minmax(0, 1fr); align-content: start; }
+  .arena-wrap { width: min(100%, calc(100dvh - 10rem)); max-height: none; justify-self: center; align-self: start; }
+  .game > aside { align-self: start; max-height: calc(100dvh - 10rem); overflow: auto; }
+}
+
+@media (min-width: 761px) and (max-height: 720px) {
+  .app { padding: .75rem 0; }
+  .game { height: calc(100dvh - 1.5rem); }
+  .arena-wrap, .game > aside { max-height: calc(100dvh - 7.5rem); }
+  .game h2 { font-size: 1.35rem; }
+}

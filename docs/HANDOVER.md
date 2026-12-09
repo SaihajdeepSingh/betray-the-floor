@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. Mobile support is implemented: an on-screen Pointer Events D-pad and mobile-safe responsive styles preserve the server-authoritative input model. `npm test` remains 10/10; physical-device verification is pending.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. Desktop viewport-fit layout is implemented: the arena sizes from available viewport height so the HUD, board, and player panel fit one game view. `npm test` remains 10/10; a local browser visual confirmation is pending.
 
 ## Exact next task
 
-Manually test a narrow mobile viewport or physical phone with the D-pad, then deploy to a Node/WebSocket-capable host. Open the resulting HTTPS URL on each device (not `localhost`) and complete the two-client test in README.
+Refresh the local browser and manually confirm the full desktop arena fits without scrolling. Then test a narrow mobile viewport or physical phone with the D-pad, deploy to a Node/WebSocket-capable host, and complete the two-client test in README.
 
 ## Key files
 
