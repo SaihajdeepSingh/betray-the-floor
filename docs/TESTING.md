@@ -38,3 +38,7 @@ This manual mobile check has not been performed in this environment.
 
 At a typical laptop viewport, start a round and confirm the header, full 15×15 arena, and player panel appear without document scrolling. This visual check is pending in this environment.
 
+## Public deployment check
+
+The Render Blueprint manifest has been prepared, but no GitHub remote, Render service, or public URL is configured in this workspace. Deployment and public/mobile verification are therefore pending.
+

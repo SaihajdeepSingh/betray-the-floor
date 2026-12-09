@@ -27,3 +27,7 @@ If a Socket.IO client disconnects, its player is removed from the room. The clie
 
 Sites was inspected at this task's start. Its server runtime is Cloudflare Workers and is not compatible with the existing Node Socket.IO server model, so the local Node architecture is deliberately retained. This is not a Sites deployment.
 
+## Deployment
+
+`render.yaml` describes one Render Node Web Service. Render provides a persistent process suitable for Socket.IO and injects the `PORT` environment variable consumed by `server/index.js`. The service uses `npm ci` and `npm start`; no secrets or database configuration are required for this in-memory MVP.
+

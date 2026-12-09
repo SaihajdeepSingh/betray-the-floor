@@ -2,7 +2,7 @@
 
 ## Current work
 
-Viewport-fitted desktop gameplay is IMPLEMENTED: the arena scales from available viewport height, keeping the HUD and arena in one game view. A manual browser confirmation remains pending.
+Render deployment configuration is IN PROGRESS. A Blueprint manifest is being added; publishing remains blocked until a GitHub remote and Render account/service are available.
 
 | Area | Status | Files |
 |---|---|---|
@@ -13,6 +13,7 @@ Viewport-fitted desktop gameplay is IMPLEMENTED: the arena scales from available
 | Solo practice | VERIFIED | `npm test`: host-only solo start and no-point fall completion pass. |
 | Mobile controls/layout | IMPLEMENTED | Responsive one-column layout and touch D-pad added; manual device verification pending. |
 | Desktop viewport-fit layout | IMPLEMENTED | Arena uses viewport-height sizing to avoid in-game document scroll; manual confirmation pending. |
+| Public deployment | IN PROGRESS | `render.yaml` added; needs GitHub remote and Render account/service. |
 | Scores/restart/disconnect | IMPLEMENTED | server/game/GameRoom.js, server/app.js |
 | Swaps/HUD/Canvas | IMPLEMENTED | GameRoom.js, client/js/renderer.js, client/js/main.js |
 | Automated tests | VERIFIED | `npm test`: 10 passed, 0 failed. |

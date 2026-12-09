@@ -32,6 +32,17 @@ On a phone or tablet, the game switches to an on-screen D-pad below the arena. H
 
 On desktop, the arena automatically scales to the available browser height so the header, whole board, and player panel fit in one game view.
 
+## Deploy to Render
+
+This project includes `render.yaml` for a Render Web Service, which supports its persistent Socket.IO server.
+
+1. Push this repository to a GitHub repository.
+2. In Render, choose **New → Blueprint** and select that GitHub repository.
+3. Confirm the service settings from `render.yaml`, then deploy.
+4. Open the generated `https://…onrender.com` URL on two phones or browsers and create/join the same room.
+
+Render's free tier can sleep after inactivity, so the first request may take a little longer. Do not deploy this Socket.IO server to static-only or serverless-only hosting.
+
 ## Separate devices on the same network
 
 1. Run `ipconfig` in PowerShell and find the host computer's IPv4 address (for example `192.168.1.25`).

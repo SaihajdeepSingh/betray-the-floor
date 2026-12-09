@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. Desktop viewport-fit layout is implemented: the arena sizes from available viewport height so the HUD, board, and player panel fit one game view. `npm test` remains 10/10; a local browser visual confirmation is pending.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. Render deployment configuration is in progress: `render.yaml` is prepared for a persistent Node/Socket.IO Web Service, but no GitHub remote or Render service is configured.
 
 ## Exact next task
 
-Refresh the local browser and manually confirm the full desktop arena fits without scrolling. Then test a narrow mobile viewport or physical phone with the D-pad, deploy to a Node/WebSocket-capable host, and complete the two-client test in README.
+Push the local Git repository to GitHub, connect it to a Render Blueprint deployment, and record the verified public URL. Then open that HTTPS URL on two mobile devices and complete the two-client test in README.
 
 ## Key files
 
