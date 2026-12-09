@@ -12,6 +12,7 @@
 | `npm test` after round-start crash fix | Verify the browser's start event payload and acknowledgement | PASS: 10 tests passed, 0 failed in 359 ms. The Socket.IO test sends `round:start` as `{}` plus an acknowledgement, exactly as the browser does. |
 | `npm test` after mobile controls | Regression check after responsive/touch client change | PASS: 10 tests passed, 0 failed in 355 ms. Server syntax checks also passed. |
 | `npm test` after viewport-fit layout | Regression check after desktop sizing change | PASS: 10 tests passed, 0 failed in 383 ms. |
+| `npm test` after UI/swap-cadence update | Rules, realtime socket flow, and host cadence validation | PASS: 11 tests passed, 0 failed in 358 ms. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure
@@ -37,6 +38,10 @@ This manual mobile check has not been performed in this environment.
 ## Manual desktop layout check
 
 At a typical laptop viewport, start a round and confirm the header, full 15×15 arena, and player panel appear without document scrolling. This visual check is pending in this environment.
+
+## Manual launch-panel check
+
+As host, create a room and confirm the launch panel shows the five swap options. Launch a round with a non-default cadence, and confirm the position-swap timer starts at the selected duration. This visual/browser check is pending in this environment.
 
 ## Public deployment check
 

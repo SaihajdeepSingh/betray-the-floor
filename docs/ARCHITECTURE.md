@@ -16,12 +16,13 @@ If a Socket.IO client disconnects, its player is removed from the room. The clie
 | `room:create` | client → server | `{username}` + acknowledgement | Creates room and caller becomes host. |
 | `room:join` | client → server | `{code, username}` + acknowledgement | Rejects unknown, full, or active room. |
 | `room:state` | server → room | snapshot | Authoritative shared state. |
-| `round:start`, `round:restart` | client → server | acknowledgement | Host only; needs two players. |
+| `round:start` | client → server | `{ swapIntervalMs: 5000 \| 10000 \| 15000 \| 20000 \| 30000 }` + acknowledgement | Host only; the server validates and saves cadence. |
+| `round:restart` | client → server | acknowledgement | Host only; retains the room's selected cadence. |
 | `player:input` | client → server | `{up,down,left,right}` | Boolean intent only. |
 
 ## Snapshot
 
-`{code, hostId, status, gridSize, winsToMatch, roundWinnerId, matchWinnerId, nextSwapAt, players, tiles}`. Players expose id, username, colour, x/y, alive, and score. Tiles expose x/y, `cracking` or `collapsed`, and collapse time. Clients never determine game results.
+`{code, hostId, status, gridSize, winsToMatch, swapIntervalMs, roundWinnerId, matchWinnerId, nextSwapAt, players, tiles}`. Players expose id, username, colour, x/y, alive, and score. Tiles expose x/y, `cracking` or `collapsed`, and collapse time. Clients never determine game results.
 
 ## Sites compatibility
 

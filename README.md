@@ -26,6 +26,10 @@ Open `http://localhost:3000`. For development, use `npm run dev`.
 
 Create a room and press **Start round** without inviting anyone. Solo practice remains active until you fall; it ends as a no-point draw, so it does not affect a multiplayer match score.
 
+## Host round settings
+
+Before a host launches a round, they can choose the position-swap cadence: 5, 10, 15, 20, or 30 seconds. The server validates the setting and shares the active cadence with everyone in the room.
+
 ## Mobile play
 
 On a phone or tablet, the game switches to an on-screen D-pad below the arena. Hold a direction to move; releasing it stops movement. Desktop players can continue using WASD or arrow keys. For remote mobile devices, deploy to a Node.js host with WebSocket support, then open that public HTTPS URL on each device—do not use `localhost`, which only refers to the device itself.

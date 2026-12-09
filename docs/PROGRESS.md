@@ -2,7 +2,7 @@
 
 ## Current work
 
-Render deployment is VERIFIED. The live Node/Socket.IO service is available at `https://betray-the-floor.onrender.com`; two-device mobile gameplay remains a manual test.
+UI/UX refinement and host swap cadence are VERIFIED by automated tests. The live Node/Socket.IO service is available at `https://betray-the-floor.onrender.com`; visual browser and two-device gameplay verification remain manual checks.
 
 | Area | Status | Files |
 |---|---|---|
@@ -14,6 +14,8 @@ Render deployment is VERIFIED. The live Node/Socket.IO service is available at `
 | Mobile controls/layout | IMPLEMENTED | Responsive one-column layout and touch D-pad added; manual device verification pending. |
 | Desktop viewport-fit layout | IMPLEMENTED | Arena uses viewport-height sizing to avoid in-game document scroll; manual confirmation pending. |
 | Public deployment | VERIFIED | Render Blueprint live at `https://betray-the-floor.onrender.com`; menu and Socket.IO room creation verified. |
+| Tactical UI refinement | IMPLEMENTED | Consistent HUD/panel system, clearer tile danger, player status, and launch panel added. |
+| Host swap cadence | VERIFIED | Five allowed values are server validated; `npm test` covers accepted/rejected values. |
 | Scores/restart/disconnect | IMPLEMENTED | server/game/GameRoom.js, server/app.js |
 | Swaps/HUD/Canvas | IMPLEMENTED | GameRoom.js, client/js/renderer.js, client/js/main.js |
 | Automated tests | VERIFIED | `npm test`: 10 passed, 0 failed. |

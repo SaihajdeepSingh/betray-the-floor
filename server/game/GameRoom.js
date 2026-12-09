@@ -13,6 +13,7 @@ class GameRoom {
     this.roundStartedAt = null;
     this.nextSwapAt = null;
     this.lastTickAt = null;
+    this.swapIntervalMs = C.SWAP_INTERVAL_MS;
   }
 
   addPlayer(id, username) {
@@ -30,15 +31,18 @@ class GameRoom {
     if (this.status === 'playing') this.finishIfNeeded(Date.now());
   }
 
-  startRound(requesterId) {
+  startRound(requesterId, settings = {}) {
     if (requesterId !== this.hostId) return { error: 'Only the room host can start a round.' };
+    const requestedSwapInterval = Number(settings.swapIntervalMs);
+    if (requestedSwapInterval && !C.SWAP_INTERVAL_OPTIONS_MS.includes(requestedSwapInterval)) return { error: 'Choose one of the available swap intervals.' };
+    if (requestedSwapInterval) this.swapIntervalMs = requestedSwapInterval;
     if (this.status === 'matchOver') {
       for (const player of this.players.values()) player.score = 0;
     }
     this.status = 'playing';
     this.tiles.clear();
     this.roundStartedAt = Date.now();
-    this.nextSwapAt = this.roundStartedAt + C.SWAP_INTERVAL_MS;
+    this.nextSwapAt = this.roundStartedAt + this.swapIntervalMs;
     this.lastTickAt = this.roundStartedAt;
     const spawns = [[1.5, 1.5], [13.5, 13.5], [13.5, 1.5], [1.5, 13.5]];
     [...this.players.values()].forEach((player, index) => {
@@ -106,7 +110,7 @@ class GameRoom {
       const offset = 1 + Math.floor(Math.random() * (survivors.length - 1));
       survivors.forEach((player, index) => Object.assign(player, positions[(index + offset) % positions.length]));
     }
-    this.nextSwapAt = now + C.SWAP_INTERVAL_MS;
+    this.nextSwapAt = now + this.swapIntervalMs;
   }
 
   finishIfNeeded(now) {
@@ -129,7 +133,7 @@ class GameRoom {
 
   snapshot() {
     return {
-      code: this.code, hostId: this.hostId, status: this.status, gridSize: C.GRID_SIZE, winsToMatch: C.WINS_TO_MATCH,
+      code: this.code, hostId: this.hostId, status: this.status, gridSize: C.GRID_SIZE, winsToMatch: C.WINS_TO_MATCH, swapIntervalMs: this.swapIntervalMs,
       roundWinnerId: this.roundWinnerId || null, matchWinnerId: this.matchWinnerId || null,
       nextSwapAt: this.nextSwapAt, players: [...this.players.values()].map(({ id, username, color, x, y, alive, score }) => ({ id, username, color, x, y, alive, score })),
       tiles: [...this.tiles.values()]

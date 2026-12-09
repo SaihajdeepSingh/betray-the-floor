@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented and deployed. The Render Web Service is live at `https://betray-the-floor.onrender.com`; its public menu and Socket.IO room creation were verified.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented and deployed. The UI has a tactical neon refinement and hosts can select a 5/10/15/20/30-second swap cadence before launch. The Render Web Service is live at `https://betray-the-floor.onrender.com`.
 
 ## Exact next task
 
-Open `https://betray-the-floor.onrender.com` on two mobile devices, create/join a room, and record the manual multiplayer results. The free Render service may take 50 seconds or more to wake after inactivity.
+Wait for the pushed UI/swap update to deploy on Render, then open `https://betray-the-floor.onrender.com` on two mobile devices. Create/join a room, select a non-default swap cadence as host, and record manual multiplayer results. The free Render service may take 50 seconds or more to wake after inactivity.
 
 ## Key files
 

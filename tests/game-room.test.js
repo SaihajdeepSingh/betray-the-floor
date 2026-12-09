@@ -19,6 +19,9 @@ test('host may start solo practice while non-host is rejected', () => {
 test('a solo practice round stays active until the player falls', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.startRound('a');room.finishIfNeeded(1);assert.equal(room.status,'playing');room.eliminate(room.players.get('a'));room.finishIfNeeded(2);assert.equal(room.status,'roundOver');assert.equal(room.players.get('a').score,0);
 });
+test('host can choose an allowed swap cadence and invalid values are rejected', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');assert.deepEqual(room.startRound('a',{swapIntervalMs:10000}),{});assert.equal(room.swapIntervalMs,10000);room.status='lobby';assert.ok(room.startRound('a',{swapIntervalMs:12345}).error);
+});
 test('a cracked tile collapses and eliminates its occupant', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const player=room.players.get('a');
   player.x=4.5;player.y=4.5;room.crackTile(4,4,0);room.tick(2001);assert.equal(player.alive,false);
