@@ -2,7 +2,7 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented and deployed. The UI has a tactical neon refinement and hosts can select a 5/10/15/20/30-second swap cadence before launch. The Render Web Service is live at `https://betray-the-floor.onrender.com`.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented and deployed. The UI has a tactical neon refinement, an SVG favicon, and host-selectable 5/10/15/20/30-second swap cadence. The Render Web Service is live at `https://betray-the-floor.onrender.com`.
 
 ## Exact next task
 
