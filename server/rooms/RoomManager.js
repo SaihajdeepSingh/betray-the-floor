@@ -1,10 +1,11 @@
 const { GameRoom } = require('../game/GameRoom');
+const ROOM_CODE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 class RoomManager {
   constructor() { this.rooms = new Map(); }
   generateCode() {
     let code;
-    do code = Math.random().toString(36).slice(2, 8).toUpperCase(); while (this.rooms.has(code));
+    do code = Array.from({ length: 6 }, () => ROOM_CODE_ALPHABET[Math.floor(Math.random() * ROOM_CODE_ALPHABET.length)]).join(''); while (this.rooms.has(code));
     return code;
   }
   create(socketId, username) {
@@ -15,8 +16,10 @@ class RoomManager {
     return { room };
   }
   join(code, socketId, username) {
-    const room = this.rooms.get(String(code || '').toUpperCase());
-    if (!room) return { error: 'Room not found. Check the six-character code.' };
+    const normalizedCode = String(code || '').toUpperCase();
+    if (!/^[A-Z]{6}$/.test(normalizedCode)) return { error: 'Enter the six-letter room code.' };
+    const room = this.rooms.get(normalizedCode);
+    if (!room) return { error: 'Room not found. Check the six-letter room code.' };
     if (room.status !== 'lobby') return { error: 'A round is already in progress.' };
     const result = room.addPlayer(socketId, username);
     return result.error ? result : { room };

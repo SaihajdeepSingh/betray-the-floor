@@ -4,6 +4,8 @@
 
 UI/UX refinement and host swap cadence are VERIFIED by automated tests. The live Node/Socket.IO service is available at `https://betray-the-floor.onrender.com`; visual browser and two-device gameplay verification remain manual checks.
 
+Alphabet-only room codes are VERIFIED: generation, input filtering, and server validation use exactly six uppercase letters.
+
 | Area | Status | Files |
 |---|---|---|
 | Foundation | IMPLEMENTED | package.json, package-lock.json, server entry, static client |
@@ -17,11 +19,11 @@ UI/UX refinement and host swap cadence are VERIFIED by automated tests. The live
 | Tactical UI refinement | IMPLEMENTED | Consistent HUD/panel system, clearer tile danger, player status, and launch panel added. |
 | Browser branding | IMPLEMENTED | Added a local SVG favicon matching the arena visual system. |
 | Host swap cadence | VERIFIED | Five allowed values are server validated; `npm test` covers accepted/rejected values. |
+| Alphabet-only room codes | VERIFIED | Generated room codes use A–Z only; the client strips other input and the server rejects malformed codes. |
 | Scores/restart/disconnect | IMPLEMENTED | server/game/GameRoom.js, server/app.js |
 | Swaps/HUD/Canvas | IMPLEMENTED | GameRoom.js, client/js/renderer.js, client/js/main.js |
-| Automated tests | VERIFIED | `npm test`: 10 passed, 0 failed. |
+| Automated tests | VERIFIED | `npm test`: 11 passed, 0 failed. |
 | Manual two-client test | NOT STARTED | Requires browser tabs/devices |
-| Public deployment | NOT STARTED | No compatible public host configured |
 
 ## Git checkpoint
 

@@ -47,7 +47,7 @@ async function join() { const result = await send('room:join', { username: $('#u
 
 $('#create-room').onclick = create;
 $('#join-room').onclick = join;
-$('#room-code').addEventListener('input', (event) => { event.target.value = event.target.value.toUpperCase(); });
+$('#room-code').addEventListener('input', (event) => { event.target.value = event.target.value.toUpperCase().replace(/[^A-Z]/g, ''); });
 $('#start-round').onclick = async () => { const result = await send('round:start', { swapIntervalMs: Number(swapInterval.value) }); if (result.error) alert(result.error); };
 $('#play-again').onclick = async () => { const result = await send('round:restart'); if (result.error) alert(result.error); };
 $('#mute').onclick = () => { muted = !muted; $('#mute').textContent = muted ? '×' : '♪'; };

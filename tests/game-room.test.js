@@ -3,9 +3,10 @@ const assert = require('node:assert/strict');
 const { GameRoom } = require('../server/game/GameRoom');
 const { RoomManager } = require('../server/rooms/RoomManager');
 
-test('room manager creates six-character room and rejects invalid joins', () => {
+test('room manager creates a six-letter room and rejects invalid joins', () => {
   const manager = new RoomManager(); const created = manager.create('a', 'Alpha');
-  assert.match(created.room.code, /^[A-Z0-9]{6}$/); assert.equal(manager.join('NOPE', 'b', 'Beta').error, 'Room not found. Check the six-character code.');
+  const unknownCode = created.room.code === 'ZZZZZZ' ? 'YYYYYY' : 'ZZZZZZ';
+  assert.match(created.room.code, /^[A-Z]{6}$/); assert.equal(manager.join('ABC123', 'b', 'Beta').error, 'Enter the six-letter room code.'); assert.equal(manager.join('NOPE', 'b', 'Beta').error, 'Enter the six-letter room code.'); assert.equal(manager.join(unknownCode, 'b', 'Beta').error, 'Room not found. Check the six-letter room code.');
 });
 test('room enforces unique names and four-player cap', () => {
   const room = new GameRoom('ABC123', 'a'); assert.ok(room.addPlayer('a', 'Alpha').player);

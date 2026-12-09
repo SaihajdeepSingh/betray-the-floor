@@ -4,9 +4,11 @@
 
 Basic multiplayer MVP and the requested position-swap mechanic are implemented and deployed. The UI has a tactical neon refinement, an SVG favicon, and host-selectable 5/10/15/20/30-second swap cadence. The Render Web Service is live at `https://betray-the-floor.onrender.com`.
 
+Alphabet-only room-code work is complete: room codes now use exactly six uppercase letters at generation, input, and server validation. `npm test` passes 11/11.
+
 ## Exact next task
 
-Wait for the pushed UI/swap update to deploy on Render, then open `https://betray-the-floor.onrender.com` on two mobile devices. Create/join a room, select a non-default swap cadence as host, and record manual multiplayer results. The free Render service may take 50 seconds or more to wake after inactivity.
+Open `https://betray-the-floor.onrender.com` on two mobile devices. Create/join a room using a six-letter code, select a non-default swap cadence as host, and record manual multiplayer results. The free Render service may take 50 seconds or more to wake after inactivity.
 
 ## Key files
 

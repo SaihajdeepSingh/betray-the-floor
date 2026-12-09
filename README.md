@@ -18,7 +18,7 @@ Open `http://localhost:3000`. For development, use `npm run dev`.
 
 1. Open two or more tabs at `http://localhost:3000`.
 2. Enter a callsign and choose **Create private room** in the first tab.
-3. Copy the six-character room code into the other tabs, enter distinct callsigns, and choose **Join room**.
+3. Copy the six-letter room code into the other tabs, enter distinct callsigns, and choose **Join room**. Room codes use uppercase A–Z only.
 4. The host selects **Start round**. Use WASD or arrow keys; stay on non-collapsed tiles.
 5. Check that tiles crack then vanish, players fall when leaving the arena or standing on a collapsed tile, survivor score changes, and the host can start again.
 
@@ -57,7 +57,7 @@ The game is deployed at **https://betray-the-floor.onrender.com**. Open this lin
 2. Permit Node.js through the Windows Firewall when prompted, or allow TCP port 3000 on a trusted private network.
 3. From another device on that Wi-Fi/LAN, visit `http://<host-ip>:3000` (for example `http://192.168.1.25:3000`).
 
-No public deployment has been performed or verified. See `docs/HANDOVER.md` for a deployment path.
+For public play, use the live Render deployment above rather than a LAN URL.
 
 ## Stack
 

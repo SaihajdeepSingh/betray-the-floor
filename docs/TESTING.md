@@ -13,6 +13,7 @@
 | `npm test` after mobile controls | Regression check after responsive/touch client change | PASS: 10 tests passed, 0 failed in 355 ms. Server syntax checks also passed. |
 | `npm test` after viewport-fit layout | Regression check after desktop sizing change | PASS: 10 tests passed, 0 failed in 383 ms. |
 | `npm test` after UI/swap-cadence update | Rules, realtime socket flow, and host cadence validation | PASS: 11 tests passed, 0 failed in 358 ms. |
+| `npm test` after alphabet-only room codes | Room-code generation, validation, and full regression suite | PASS: 11 tests passed, 0 failed in 403 ms. Codes are generated from uppercase A–Z and malformed joins are rejected. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure
