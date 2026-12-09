@@ -17,5 +17,5 @@ The basic multiplayer MVP is implemented and its automated rule/realtime checks 
 
 ## Git checkpoint
 
-`0a85d4b` — `Build multiplayer MVP` (created after the final automated test run; final documentation metadata is staged in the next checkpoint).
+`0a85d4b` — `Build multiplayer MVP`; `59d2bab` — `Record MVP verification`.
 
