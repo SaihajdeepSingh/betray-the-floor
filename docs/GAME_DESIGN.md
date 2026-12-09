@@ -6,6 +6,10 @@ Two to four players enter a private room. Players use WASD or arrow keys to move
 
 The host may also begin a solo practice round. Practice ends when the player falls, gives no point, and is intended for learning the movement and collapse timing.
 
+## Mobile controls
+
+Mobile players use a persistent four-way on-screen D-pad under the arena. Pressing a direction emits the same directional input intent as WASD/arrow keys; the server applies movement and sends the resulting shared state. The page accounts for mobile safe areas and uses a one-column layout on narrow screens.
+
 The last living player earns one point. If every player is eliminated during the same simulation tick, the round is a draw. First to three points wins the match. The host starts/restarts rounds without recreating the room.
 
 ## Betrayal mechanic

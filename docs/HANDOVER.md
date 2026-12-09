@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. The round-start crash is fixed: the server now accepts the browser's empty payload plus acknowledgement callback. `npm test` passes 10/10, including the live start-and-move Socket.IO path.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. Mobile support is implemented: an on-screen Pointer Events D-pad and mobile-safe responsive styles preserve the server-authoritative input model. `npm test` remains 10/10; physical-device verification is pending.
 
 ## Exact next task
 
-Restart the Node server, refresh the browser, create a new room, and manually run solo practice: start, press WASD/arrows, verify the yellow movement indicator and moving ball, then deliberately fall and confirm score remains 0. Afterwards conduct the full two-client check in README.
+Manually test a narrow mobile viewport or physical phone with the D-pad, then deploy to a Node/WebSocket-capable host. Open the resulting HTTPS URL on each device (not `localhost`) and complete the two-client test in README.
 
 ## Key files
 

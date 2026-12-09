@@ -10,6 +10,7 @@
 | `npm test` after solo practice update | Verify one-player start and no-point round completion | PASS: 10 tests passed, 0 failed in 326 ms. |
 | `npm test` after realtime diagnosis | Verify Socket.IO room start, input, and position snapshot | PASS: 10 tests passed, 0 failed in 354 ms. The live client test confirms `right` produces a later player x-position greater than its spawn position. |
 | `npm test` after round-start crash fix | Verify the browser's start event payload and acknowledgement | PASS: 10 tests passed, 0 failed in 359 ms. The Socket.IO test sends `round:start` as `{}` plus an acknowledgement, exactly as the browser does. |
+| `npm test` after mobile controls | Regression check after responsive/touch client change | PASS: 10 tests passed, 0 failed in 355 ms. Server syntax checks also passed. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure
@@ -21,4 +22,14 @@ Follow the two-tab test in README. On joining, the green text says `Controls arm
 A room with one player is intentionally a lobby: it cannot start a round or move a player. The arena now says exactly how many more players are needed and hides player circles until a round starts. This UI behavior was updated after a user report; the automated suite remains 9 passing tests, while a local two-tab visual confirmation is still pending.
 
 This rule has been superseded by solo practice: a host can now start a one-player round. Manual follow-up: verify the solo lobby says `Solo practice ready`, the round starts, movement works, and falling ends the round without changing score.
+
+## Manual mobile check
+
+1. Open the game on a phone or use a browser device emulator at a narrow viewport.
+2. Create a room and start solo practice.
+3. Hold each D-pad direction; confirm the active button glows and the player moves in the expected direction.
+4. Release each button; confirm movement stops.
+5. Join the same room from a second phone/browser once the app is hosted on a public WebSocket-capable URL.
+
+This manual mobile check has not been performed in this environment.
 

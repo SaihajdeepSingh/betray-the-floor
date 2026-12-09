@@ -1,0 +1,26 @@
+/* Touch controls stay hidden for desktop keyboard players. */
+.touch-controls { display: none; }
+
+@media (pointer: coarse), (max-width: 760px) {
+  body { overscroll-behavior: none; }
+  .app { width: min(100%, 720px); padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+  .menu-panel { margin: 0 auto; min-height: calc(100dvh - 2rem); display: grid; align-content: center; }
+  .game { gap: .85rem; }
+  .game header { position: sticky; top: 0; z-index: 2; padding: .45rem 0; background: #080d17ef; }
+  .arena-wrap { max-height: none; }
+  .arena-wrap canvas { touch-action: none; }
+  .touch-controls { display: grid; grid-template-columns: repeat(3, 4.25rem); grid-template-areas: '. up .' 'left down right'; justify-content: center; gap: .55rem; touch-action: none; }
+  .touch-controls button { min-height: 4.25rem; padding: 0; border: 1px solid #22d3ee70; border-radius: 1rem; background: #111827; color: #22d3ee; font-size: 1.65rem; line-height: 1; box-shadow: 0 0 16px #22d3ee1f; -webkit-tap-highlight-color: transparent; touch-action: none; user-select: none; }
+  .touch-controls button:active, .touch-controls button.is-pressed { color: #080d17; background: #22d3ee; box-shadow: 0 0 24px #22d3ee99; }
+  .touch-controls button[data-direction="up"] { grid-area: up; }
+  .touch-controls button[data-direction="left"] { grid-area: left; }
+  .touch-controls button[data-direction="down"] { grid-area: down; }
+  .touch-controls button[data-direction="right"] { grid-area: right; }
+  aside { gap: .9rem; }
+  .instructions { font-size: .95rem; }
+}
+
+@media (max-width: 390px) {
+  .touch-controls { grid-template-columns: repeat(3, 3.75rem); }
+  .touch-controls button { min-height: 3.75rem; }
+}
