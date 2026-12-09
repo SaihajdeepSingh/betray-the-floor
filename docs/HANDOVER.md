@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. Render deployment configuration is in progress: `render.yaml` is prepared for a persistent Node/Socket.IO Web Service, but no GitHub remote or Render service is configured.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. Render deployment configuration is prepared, but publishing is blocked: the installed GitHub and Render plugins currently expose no granted account scopes, GitHub reports no accessible repositories, and no local Git remote exists.
 
 ## Exact next task
 
-Push the local Git repository to GitHub, connect it to a Render Blueprint deployment, and record the verified public URL. Then open that HTTPS URL on two mobile devices and complete the two-client test in README.
+Authorize the GitHub and Render plugin connections, then create or identify a GitHub repository for this project. Push the local repository, connect it to a Render Blueprint deployment, and record the verified public URL. Then open that HTTPS URL on two mobile devices and complete the two-client test in README.
 
 ## Key files
 
