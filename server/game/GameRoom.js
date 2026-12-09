@@ -14,6 +14,7 @@ class GameRoom {
     this.nextSwapAt = null;
     this.lastTickAt = null;
     this.swapIntervalMs = C.SWAP_INTERVAL_MS;
+    this.swapCount = 0;
   }
 
   addPlayer(id, username) {
@@ -44,6 +45,7 @@ class GameRoom {
     this.roundStartedAt = Date.now();
     this.nextSwapAt = this.roundStartedAt + this.swapIntervalMs;
     this.lastTickAt = this.roundStartedAt;
+    this.swapCount = 0;
     const spawns = [[1.5, 1.5], [13.5, 13.5], [13.5, 1.5], [1.5, 13.5]];
     [...this.players.values()].forEach((player, index) => {
       [player.x, player.y] = spawns[index];
@@ -109,6 +111,7 @@ class GameRoom {
       const positions = survivors.map((player) => ({ x: player.x, y: player.y }));
       const offset = 1 + Math.floor(Math.random() * (survivors.length - 1));
       survivors.forEach((player, index) => Object.assign(player, positions[(index + offset) % positions.length]));
+      this.swapCount += 1;
     }
     this.nextSwapAt = now + this.swapIntervalMs;
   }
@@ -133,7 +136,7 @@ class GameRoom {
 
   snapshot() {
     return {
-      code: this.code, hostId: this.hostId, status: this.status, gridSize: C.GRID_SIZE, winsToMatch: C.WINS_TO_MATCH, swapIntervalMs: this.swapIntervalMs,
+      code: this.code, hostId: this.hostId, status: this.status, gridSize: C.GRID_SIZE, winsToMatch: C.WINS_TO_MATCH, swapIntervalMs: this.swapIntervalMs, swapCount: this.swapCount,
       roundWinnerId: this.roundWinnerId || null, matchWinnerId: this.matchWinnerId || null,
       nextSwapAt: this.nextSwapAt, players: [...this.players.values()].map(({ id, username, color, x, y, alive, score }) => ({ id, username, color, x, y, alive, score })),
       tiles: [...this.tiles.values()]

@@ -21,7 +21,7 @@ test('a solo practice round stays active until the player falls', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.startRound('a');room.finishIfNeeded(1);assert.equal(room.status,'playing');room.eliminate(room.players.get('a'));room.finishIfNeeded(2);assert.equal(room.status,'roundOver');assert.equal(room.players.get('a').score,0);
 });
 test('host can choose an allowed swap cadence and invalid values are rejected', () => {
-  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');assert.deepEqual(room.startRound('a',{swapIntervalMs:10000}),{});assert.equal(room.swapIntervalMs,10000);room.status='lobby';assert.ok(room.startRound('a',{swapIntervalMs:12345}).error);
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');assert.deepEqual(room.startRound('a',{swapIntervalMs:10000}),{});assert.equal(room.swapIntervalMs,10000);assert.equal(room.nextSwapAt,room.roundStartedAt+10000);room.status='lobby';assert.ok(room.startRound('a',{swapIntervalMs:12345}).error);
 });
 test('a cracked tile collapses and eliminates its occupant', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const player=room.players.get('a');
@@ -34,8 +34,8 @@ test('last survivor scores and simultaneous elimination draws', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');room.eliminate(room.players.get('b'));room.finishIfNeeded(1);assert.equal(room.roundWinnerId,'a');assert.equal(room.players.get('a').score,1);
   room.startRound('a');room.eliminate(room.players.get('a'));room.eliminate(room.players.get('b'));room.finishIfNeeded(2);assert.equal(room.roundWinnerId,null);assert.equal(room.status,'roundOver');
 });
-test('swap retains the survivor positions as a permutation', () => {
-  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const before=[...room.players.values()].map(p=>`${p.x},${p.y}`);room.swapSurvivors(99);const after=[...room.players.values()].map(p=>`${p.x},${p.y}`);assert.deepEqual([...after].sort(),[...before].sort());assert.notEqual(after[0],before[0]);assert.equal(room.nextSwapAt,15099);
+test('selected swap cadence executes a position exchange', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a',{swapIntervalMs:5000});const due=room.nextSwapAt;const before=[...room.players.values()].map(p=>`${p.x},${p.y}`);room.tiles.clear();room.lastTickAt=due;room.tick(due);const after=[...room.players.values()].map(p=>`${p.x},${p.y}`);assert.deepEqual([...after].sort(),[...before].sort());assert.notEqual(after[0],before[0]);assert.equal(room.swapCount,1);assert.equal(room.nextSwapAt,due+5000);
 });
 test('starting after a completed match clears match scores', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.players.get('a').score=3;room.status='matchOver';room.startRound('a');assert.equal(room.players.get('a').score,0);

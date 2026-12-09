@@ -14,6 +14,7 @@
 | `npm test` after viewport-fit layout | Regression check after desktop sizing change | PASS: 10 tests passed, 0 failed in 383 ms. |
 | `npm test` after UI/swap-cadence update | Rules, realtime socket flow, and host cadence validation | PASS: 11 tests passed, 0 failed in 358 ms. |
 | `npm test` after alphabet-only room codes | Room-code generation, validation, and full regression suite | PASS: 11 tests passed, 0 failed in 403 ms. Codes are generated from uppercase A–Z and malformed joins are rejected. |
+| `node --check client/js/main.js`; `node --check client/js/renderer.js`; `npm test` after smooth-motion/swap update | Client syntax plus authoritative cadence, swap, and Socket.IO regression coverage | PASS: both client modules parsed; 11 tests passed, 0 failed in 374 ms. The selected 5-second cadence is preserved through Socket.IO and executes a two-survivor position exchange. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure
@@ -42,7 +43,7 @@ At a typical laptop viewport, start a round and confirm the header, full 15×15 
 
 ## Manual launch-panel check
 
-As host, create a room and confirm the launch panel shows the five swap options. Launch a round with a non-default cadence, and confirm the position-swap timer starts at the selected duration. This visual/browser check is pending in this environment.
+As host, create a room and confirm the launch panel shows the five swap options. Select a non-default cadence and confirm the HUD keeps that selected value before launch. Start a two-player round, keep both players alive until the timer ends, then confirm the HUD says `Positions swapped!`, flashes, and the players exchange locations. This visual/browser check is pending in this environment.
 
 ## Public deployment check
 

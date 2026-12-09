@@ -14,9 +14,9 @@ The last living player earns one point. If every player is eliminated during the
 
 ## Betrayal mechanic
 
-Before launching a round, the host selects a 5, 10, 15, 20, or 30-second swap cadence. At that cadence, the server randomly permutes surviving players' positions simultaneously. The HUD presents a countdown and the Canvas flashes on each swap. Positions are only drawn from survivors, so no player is duplicated or lost.
+Before launching a round, the host selects a 5, 10, 15, 20, or 30-second swap cadence. The selection remains in the control until launch. At that cadence, the server randomly permutes surviving players' positions simultaneously when at least two players are alive. The HUD presents a countdown, explicitly says when a solo run has nobody to swap with, and confirms each completed swap while the Canvas flashes. Positions are only drawn from survivors, so no player is duplicated or lost.
 
 ## Presentation
 
-The intended experience is a tactical neon arcade game: a restrained blue-black grid, cyan system cues, violet room identity, yellow timing information, individual player colours, and visible red cracked tiles. The UI uses compact, consistently framed information blocks so the arena remains the focal point. Readability has priority over effects.
+The intended experience is a tactical neon arcade game: a restrained blue-black grid, cyan system cues, violet room identity, yellow timing information, individual player colours, and visible red cracked tiles. Player markers interpolate between authoritative snapshots at display-frame rate, keeping travel fluid while swaps remain deliberate instant teleports. The UI uses compact, consistently framed information blocks so the arena remains the focal point. Readability has priority over effects.
 

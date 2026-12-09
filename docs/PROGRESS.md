@@ -6,6 +6,8 @@ UI/UX refinement and host swap cadence are VERIFIED by automated tests. The live
 
 Alphabet-only room codes are VERIFIED: generation, input filtering, and server validation use exactly six uppercase letters.
 
+Smooth client-side movement interpolation and clearer swap-cadence feedback are VERIFIED by syntax checks and the 11-test suite. The server remains authoritative for positions and swaps; visual two-device verification remains manual.
+
 | Area | Status | Files |
 |---|---|---|
 | Foundation | IMPLEMENTED | package.json, package-lock.json, server entry, static client |
@@ -19,6 +21,7 @@ Alphabet-only room codes are VERIFIED: generation, input filtering, and server v
 | Tactical UI refinement | IMPLEMENTED | Consistent HUD/panel system, clearer tile danger, player status, and launch panel added. |
 | Browser branding | IMPLEMENTED | Added a local SVG favicon matching the arena visual system. |
 | Host swap cadence | VERIFIED | Five allowed values are server validated; `npm test` covers accepted/rejected values. |
+| Smooth movement and swap feedback | VERIFIED | Canvas interpolates server targets at frame rate; selected cadence persists until launch and actual exchanges increment `swapCount`. |
 | Alphabet-only room codes | VERIFIED | Generated room codes use A–Z only; the client strips other input and the server rejects malformed codes. |
 | Scores/restart/disconnect | IMPLEMENTED | server/game/GameRoom.js, server/app.js |
 | Swaps/HUD/Canvas | IMPLEMENTED | GameRoom.js, client/js/renderer.js, client/js/main.js |

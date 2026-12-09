@@ -19,7 +19,7 @@ Open `http://localhost:3000`. For development, use `npm run dev`.
 1. Open two or more tabs at `http://localhost:3000`.
 2. Enter a callsign and choose **Create private room** in the first tab.
 3. Copy the six-letter room code into the other tabs, enter distinct callsigns, and choose **Join room**. Room codes use uppercase A–Z only.
-4. The host selects **Start round**. Use WASD or arrow keys; stay on non-collapsed tiles.
+4. The host selects a swap cadence, then chooses **Launch round**. Use WASD or arrow keys; stay on non-collapsed tiles.
 5. Check that tiles crack then vanish, players fall when leaving the arena or standing on a collapsed tile, survivor score changes, and the host can start again.
 
 ## Solo practice
@@ -28,7 +28,9 @@ Create a room and press **Start round** without inviting anyone. Solo practice r
 
 ## Host round settings
 
-Before a host launches a round, they can choose the position-swap cadence: 5, 10, 15, 20, or 30 seconds. The server validates the setting and shares the active cadence with everyone in the room.
+Before a host launches a round, they can choose the position-swap cadence: 5, 10, 15, 20, or 30 seconds. The selection remains in place until launch, the server validates it, and the HUD confirms both the selected cadence and each completed swap. A swap needs at least two surviving players, so solo practice intentionally shows no position change.
+
+Player markers ease smoothly between the authoritative server snapshots. This affects only drawing—the server still determines every position, fall, tile collapse, and swap.
 
 ## Mobile play
 

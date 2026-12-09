@@ -6,9 +6,11 @@ Basic multiplayer MVP and the requested position-swap mechanic are implemented a
 
 Alphabet-only room-code work is complete: room codes now use exactly six uppercase letters at generation, input, and server validation. `npm test` passes 11/11.
 
+Smooth client-side movement interpolation and swap-cadence feedback are complete. The selector no longer resets while the host is choosing a cadence; the HUD confirms selected cadence, no-swap solo status, and completed swaps. `npm test` passes 11/11.
+
 ## Exact next task
 
-Open `https://betray-the-floor.onrender.com` on two mobile devices. Create/join a room using a six-letter code, select a non-default swap cadence as host, and record manual multiplayer results. The free Render service may take 50 seconds or more to wake after inactivity.
+After this change deploys, open `https://betray-the-floor.onrender.com` on two mobile devices. Create/join a room using a six-letter code, select a non-default swap cadence as host, and record manual multiplayer results. Confirm the markers move smoothly, the HUD says `Positions swapped!`, and the two players exchange locations. The free Render service may take 50 seconds or more to wake after inactivity.
 
 ## Key files
 

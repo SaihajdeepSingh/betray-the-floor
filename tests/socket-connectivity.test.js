@@ -26,11 +26,12 @@ test('Socket.IO client creates a room, starts solo practice, and receives author
   t.after(() => client.close());
   await waitForEvent(client, 'connection:ready', () => true);
   const created = await new Promise((resolve) => client.emit('room:create', { username: 'Alpha' }, resolve));
-  assert.match(created.code, /^[A-Z0-9]{6}$/);
+  assert.match(created.code, /^[A-Z]{6}$/);
 
-  const started = new Promise((resolve) => client.emit('round:start', {}, resolve));
+  const started = new Promise((resolve) => client.emit('round:start', { swapIntervalMs: 5000 }, resolve));
   const startState = await waitForEvent(client, 'room:state', (state) => state.status === 'playing');
   assert.deepEqual(await started, {});
+  assert.equal(startState.swapIntervalMs, 5000);
   const initialX = startState.players[0].x;
   client.emit('player:input', { right: true });
   const movedState = await waitForEvent(client, 'room:state', (state) => state.players[0].x > initialX);
