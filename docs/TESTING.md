@@ -15,6 +15,7 @@
 | `npm test` after UI/swap-cadence update | Rules, realtime socket flow, and host cadence validation | PASS: 11 tests passed, 0 failed in 358 ms. |
 | `npm test` after alphabet-only room codes | Room-code generation, validation, and full regression suite | PASS: 11 tests passed, 0 failed in 403 ms. Codes are generated from uppercase A–Z and malformed joins are rejected. |
 | `node --check client/js/main.js`; `node --check client/js/renderer.js`; `npm test` after smooth-motion/swap update | Client syntax plus authoritative cadence, swap, and Socket.IO regression coverage | PASS: both client modules parsed; 11 tests passed, 0 failed in 374 ms. The selected 5-second cadence is preserved through Socket.IO and executes a two-survivor position exchange. |
+| `curl.exe https://betray-the-floor.onrender.com/` after a reported disconnect | Public-service reachability | PASS: HTTP 200; the current Render service returned the latest menu HTML. This cannot restore the room that existed before any service restart. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure
