@@ -4,7 +4,7 @@
 
 | Command | Purpose | Actual result |
 |---|---|---|
-| `npm test` | Room/rules and Socket.IO smoke tests | PASS: 7 tests passed, 0 failed (before the final small match/swap edge-case update; re-run required). |
+| `npm test` | Room/rules and Socket.IO smoke tests | PASS: 8 tests passed, 0 failed in 351 ms. Covers rooms, capacity, host/start rule, collapse/elimination, draw/scoring, swaps, match reset, and live Socket.IO room creation. |
 | `npm start` | Start production entry point | PASS: printed `Betray the Floor listening at http://localhost:3000`. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
