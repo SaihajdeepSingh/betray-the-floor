@@ -4,6 +4,8 @@
 
 `server/index.js` starts Express and Socket.IO on one HTTP port. Express serves `client/`; `GameRoom` holds all authority for each in-memory room; `RoomManager` creates and finds rooms. A single server interval advances every room at 20 Hz and emits the latest snapshot. A room is deleted when its last player leaves.
 
+If a Socket.IO client disconnects, its player is removed from the room. The client clears its stale board and returns to the room menu; this prevents it from showing a frozen snapshot after a server restart or network reconnection. Since room state is in memory, users must create or join a room again after restarting the server.
+
 ## Event contract
 
 | Event | Direction | Payload | Notes |

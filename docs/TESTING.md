@@ -8,6 +8,7 @@
 | `npm start` | Start production entry point | PASS: printed `Betray the Floor listening at http://localhost:3000`. |
 | `npm test` after movement follow-up | Verify held authoritative input | PASS: 9 tests passed, 0 failed in 350 ms; includes `accepted held input changes a living player position`. |
 | `npm test` after solo practice update | Verify one-player start and no-point round completion | PASS: 10 tests passed, 0 failed in 326 ms. |
+| `npm test` after realtime diagnosis | Verify Socket.IO room start, input, and position snapshot | PASS: 10 tests passed, 0 failed in 354 ms. The live client test confirms `right` produces a later player x-position greater than its spawn position. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure

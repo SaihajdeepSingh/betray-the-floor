@@ -4,4 +4,5 @@
 - No public deployment or verified public link exists. The project needs a Node host with WebSocket support; Sites is not suitable for this Socket.IO architecture.
 - The mute button is a visual control only; sound effects have not yet been implemented.
 - Room state is intentionally in-memory and disappears on server restart.
+- When the Node server restarts, active browser tabs must create or join a room again. The client now returns to the menu on disconnect rather than retaining a stale board.
 

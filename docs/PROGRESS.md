@@ -2,7 +2,7 @@
 
 ## Current work
 
-Solo practice is VERIFIED: a host can start and play alone, without scoring a match point. Movement feedback/reliability is implemented and automated verification passes.
+Realtime movement verification is VERIFIED: an end-to-end Socket.IO test proves input causes an authoritative position update. Reconnect state-loss handling is IMPLEMENTED to prevent stale frozen boards after a server restart.
 
 | Area | Status | Files |
 |---|---|---|
