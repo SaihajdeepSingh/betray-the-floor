@@ -28,7 +28,7 @@ test('Socket.IO client creates a room, starts solo practice, and receives author
   const created = await new Promise((resolve) => client.emit('room:create', { username: 'Alpha' }, resolve));
   assert.match(created.code, /^[A-Z0-9]{6}$/);
 
-  const started = new Promise((resolve) => client.emit('round:start', resolve));
+  const started = new Promise((resolve) => client.emit('round:start', {}, resolve));
   const startState = await waitForEvent(client, 'room:state', (state) => state.status === 'playing');
   assert.deepEqual(await started, {});
   const initialX = startState.players[0].x;

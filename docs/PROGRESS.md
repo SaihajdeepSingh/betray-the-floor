@@ -2,7 +2,7 @@
 
 ## Current work
 
-Realtime movement verification is VERIFIED: an end-to-end Socket.IO test proves input causes an authoritative position update. Reconnect state-loss handling is IMPLEMENTED to prevent stale frozen boards after a server restart.
+Round-start crash fix is VERIFIED: the server correctly accepts the browser's `{}` payload plus acknowledgement callback. The exact live event path and authoritative movement are covered by the 10-test suite.
 
 | Area | Status | Files |
 |---|---|---|

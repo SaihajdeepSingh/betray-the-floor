@@ -9,6 +9,7 @@
 | `npm test` after movement follow-up | Verify held authoritative input | PASS: 9 tests passed, 0 failed in 350 ms; includes `accepted held input changes a living player position`. |
 | `npm test` after solo practice update | Verify one-player start and no-point round completion | PASS: 10 tests passed, 0 failed in 326 ms. |
 | `npm test` after realtime diagnosis | Verify Socket.IO room start, input, and position snapshot | PASS: 10 tests passed, 0 failed in 354 ms. The live client test confirms `right` produces a later player x-position greater than its spawn position. |
+| `npm test` after round-start crash fix | Verify the browser's start event payload and acknowledgement | PASS: 10 tests passed, 0 failed in 359 ms. The Socket.IO test sends `round:start` as `{}` plus an acknowledgement, exactly as the browser does. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure

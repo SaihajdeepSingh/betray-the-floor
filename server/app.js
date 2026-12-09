@@ -31,8 +31,8 @@ function createServer() {
       if (result.error) return reply({ error: result.error });
       socket.join(result.room.code); socketRooms.set(socket.id, result.room.code); emitRoom(result.room); reply({ code: result.room.code });
     });
-    socket.on('round:start', (reply = () => {}) => { const room = rooms.rooms.get(socketRooms.get(socket.id)); const result = room?.startRound(socket.id) || { error: 'Join a room first.' }; if (result.error) return reply(result); emitRoom(room); reply({}); });
-    socket.on('round:restart', (reply = () => {}) => { const room = rooms.rooms.get(socketRooms.get(socket.id)); const result = room?.startRound(socket.id) || { error: 'Join a room first.' }; if (result.error) return reply(result); emitRoom(room); reply({}); });
+    socket.on('round:start', (_payload = {}, reply = () => {}) => { const room = rooms.rooms.get(socketRooms.get(socket.id)); const result = room?.startRound(socket.id) || { error: 'Join a room first.' }; if (result.error) return reply(result); emitRoom(room); reply({}); });
+    socket.on('round:restart', (_payload = {}, reply = () => {}) => { const room = rooms.rooms.get(socketRooms.get(socket.id)); const result = room?.startRound(socket.id) || { error: 'Join a room first.' }; if (result.error) return reply(result); emitRoom(room); reply({}); });
     socket.on('player:input', (input) => rooms.rooms.get(socketRooms.get(socket.id))?.setInput(socket.id, input));
     socket.on('disconnect', () => leaveCurrent(socket));
   });

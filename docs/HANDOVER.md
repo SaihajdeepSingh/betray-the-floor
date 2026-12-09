@@ -2,7 +2,7 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. The end-to-end Socket.IO movement test passes. The client now returns to the menu after a disconnect instead of retaining a stale board, which prevents apparent frozen movement after restarting the Node server.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. The round-start crash is fixed: the server now accepts the browser's empty payload plus acknowledgement callback. `npm test` passes 10/10, including the live start-and-move Socket.IO path.
 
 ## Exact next task
 
