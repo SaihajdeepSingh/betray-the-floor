@@ -7,8 +7,8 @@
     <p id="menu-message" class="message" aria-live="polite"></p><p class="help">2–4 players · WASD / arrow keys · move or fall</p>
   </section>
   <section id="game" class="game hidden"><header><div><p class="eyebrow">ROOM <span id="code-display">------</span></p><h2 id="phase-label">Lobby</h2></div><div class="hud"><span id="swap-countdown">Awaiting players</span><button id="mute" title="Toggle sound">♪</button></div></header>
-    <div class="arena-wrap"><canvas id="arena" width="900" height="900" aria-label="Betray the Floor arena"></canvas><div id="overlay" class="overlay hidden"><h2 id="overlay-title"></h2><p id="overlay-detail"></p><button id="play-again" class="primary">Play again</button></div></div>
-    <aside><div><h3>Players</h3><ul id="players"></ul></div><div class="instructions"><strong>How to survive</strong><span>Keep moving. Tiles crack under your feet and collapse after 2 seconds. Leave the arena and you fall. Every 15 seconds, survivors swap positions.</span></div><button id="start-round" class="primary hidden">Start round</button></aside>
+    <div class="arena-wrap"><canvas id="arena" width="900" height="900" tabindex="0" aria-label="Betray the Floor arena"></canvas><div id="overlay" class="overlay hidden"><h2 id="overlay-title"></h2><p id="overlay-detail"></p><button id="play-again" class="primary">Play again</button></div></div>
+    <aside><div><h3>Players</h3><ul id="players"></ul></div><div class="instructions"><strong>How to survive</strong><span>Click the arena once if needed, then use WASD or arrow keys. Keep moving: tiles crack under your feet and collapse after 2 seconds. Leave the arena and you fall. Every 15 seconds, survivors swap positions.</span><span id="input-status" class="input-status">Controls armed — press a movement key</span></div><button id="start-round" class="primary hidden">Start round</button></aside>
   </section>
 </main><script src="/socket.io/socket.io.js"></script><script type="module" src="/js/main.js"></script></body></html>
 

@@ -6,9 +6,10 @@
 |---|---|---|
 | `npm test` | Room/rules and Socket.IO smoke tests | PASS: 8 tests passed, 0 failed in 351 ms. Covers rooms, capacity, host/start rule, collapse/elimination, draw/scoring, swaps, match reset, and live Socket.IO room creation. |
 | `npm start` | Start production entry point | PASS: printed `Betray the Floor listening at http://localhost:3000`. |
+| `npm test` after movement follow-up | Verify held authoritative input | PASS: 9 tests passed, 0 failed in 350 ms; includes `accepted held input changes a living player position`. |
 | Browser/local HTTP preview | Verify served page visually | Not verified: the browser and a separate shell process could not reach the retained local server in this sandbox. |
 
 ## Manual procedure
 
-Follow the two-tab test in README. Verify: invalid room error, host-only start, tile collapse at about two seconds, fall elimination, same-tick draw, score increment, restart, forced/normal disconnect, and 15-second swap. Manual verification is pending and must be done from a normal local browser session.
+Follow the two-tab test in README. On joining, the green text says `Controls armed`. When any movement key is held it must turn yellow and say `Moving: ...`; if it does not, click the arena and try again. Verify: invalid room error, host-only start, tile collapse at about two seconds, fall elimination, same-tick draw, score increment, restart, forced/normal disconnect, and 15-second swap. Manual verification is pending and must be done from a normal local browser session.
 

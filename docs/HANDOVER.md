@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. Dependencies are installed. `npm test` passed 8/8, including a real Socket.IO connection/room creation test. The server was successfully started and printed `http://localhost:3000`.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. The movement feedback/reliability follow-up is complete: Canvas focus guidance, an active-key indicator, repeated held input delivery, and a server movement test were added. `npm test` now passes 9/9.
 
 ## Exact next task
 
-Conduct the README two-client manual check in a normal local browser session. Record exact results. Then select a Node/WebSocket-compatible host and deploy only if its public link can be verified. Do not use Sites for hosting this Socket.IO server.
+Manually confirm the movement indicator turns yellow and the player moves after pressing WASD or arrows. Record exact results, then conduct the full two-client check in README.
 
 ## Key files
 

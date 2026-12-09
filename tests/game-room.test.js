@@ -20,6 +20,9 @@ test('a cracked tile collapses and eliminates its occupant', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const player=room.players.get('a');
   player.x=4.5;player.y=4.5;room.crackTile(4,4,0);room.tick(2001);assert.equal(player.alive,false);
 });
+test('accepted held input changes a living player position', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const player=room.players.get('a');const initialX=player.x;room.setInput('a',{right:true});room.tick(room.lastTickAt+100);assert.ok(player.x>initialX);
+});
 test('last survivor scores and simultaneous elimination draws', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');room.eliminate(room.players.get('b'));room.finishIfNeeded(1);assert.equal(room.roundWinnerId,'a');assert.equal(room.players.get('a').score,1);
   room.startRound('a');room.eliminate(room.players.get('a'));room.eliminate(room.players.get('b'));room.finishIfNeeded(2);assert.equal(room.roundWinnerId,null);assert.equal(room.status,'roundOver');
