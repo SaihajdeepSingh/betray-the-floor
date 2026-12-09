@@ -40,5 +40,5 @@ At a typical laptop viewport, start a round and confirm the header, full 15×15 
 
 ## Public deployment check
 
-The Render Blueprint manifest has been prepared, but no GitHub remote, Render service, or public URL is configured in this workspace. Deployment and public/mobile verification are therefore pending.
+PASS: the Render Blueprint created a live Node Web Service at `https://betray-the-floor.onrender.com`. The public URL returned the Betray the Floor menu and successfully created a Socket.IO room (`LUSOZN`) during verification. Two-device mobile gameplay remains a manual test.
 

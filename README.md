@@ -43,6 +43,10 @@ This project includes `render.yaml` for a Render Web Service, which supports its
 
 Render's free tier can sleep after inactivity, so the first request may take a little longer. Do not deploy this Socket.IO server to static-only or serverless-only hosting.
 
+### Live test deployment
+
+The game is deployed at **https://betray-the-floor.onrender.com**. Open this link on a phone or any browser to create or join a room. The first request after Render's free service sleeps can take 50 seconds or more.
+
 ## Separate devices on the same network
 
 1. Run `ipconfig` in PowerShell and find the host computer's IPv4 address (for example `192.168.1.25`).

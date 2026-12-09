@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. Render deployment configuration is prepared, but publishing is blocked: the installed GitHub and Render plugins currently expose no granted account scopes, GitHub reports no accessible repositories, and no local Git remote exists.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented and deployed. The Render Web Service is live at `https://betray-the-floor.onrender.com`; its public menu and Socket.IO room creation were verified.
 
 ## Exact next task
 
-Authorize the GitHub and Render plugin connections, then create or identify a GitHub repository for this project. Push the local repository, connect it to a Render Blueprint deployment, and record the verified public URL. Then open that HTTPS URL on two mobile devices and complete the two-client test in README.
+Open `https://betray-the-floor.onrender.com` on two mobile devices, create/join a room, and record the manual multiplayer results. The free Render service may take 50 seconds or more to wake after inactivity.
 
 ## Key files
 
@@ -24,5 +24,5 @@ npm start
 
 ## Known limitations
 
-See `docs/KNOWN_ISSUES.md`. Sites was considered but cannot host this Node Socket.IO implementation. Git checkpoints: `0a85d4b` (MVP) and `59d2bab` (verification).
+See `docs/KNOWN_ISSUES.md`. Sites was considered but cannot host this Node Socket.IO implementation. Deployment source: GitHub `SaihajdeepSingh/betray-the-floor`, Render service `srv-dccf49dbedkc73e03350`.
 

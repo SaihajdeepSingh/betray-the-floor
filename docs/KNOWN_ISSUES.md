@@ -7,5 +7,5 @@
 - When the Node server restarts, active browser tabs must create or join a room again. The client now returns to the menu on disconnect rather than retaining a stale board.
 - Resolved: `round:start` previously crashed Node because the server mistook the client payload `{}` for the acknowledgement callback. The event contract and live test now cover this payload shape.
 - Mobile D-pad behavior is implemented but has not yet been manually tested on physical iOS/Android hardware.
-- Public deployment is blocked: the local Git repository has no remote, and the installed GitHub and Render plugins have no recorded authorization scopes or accessible resources.
+- Render's free Web Service can spin down after inactivity; the first mobile request can take 50 seconds or more before Socket.IO becomes available.
 

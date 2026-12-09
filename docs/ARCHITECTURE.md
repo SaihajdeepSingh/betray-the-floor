@@ -31,3 +31,5 @@ Sites was inspected at this task's start. Its server runtime is Cloudflare Worke
 
 `render.yaml` describes one Render Node Web Service. Render provides a persistent process suitable for Socket.IO and injects the `PORT` environment variable consumed by `server/index.js`. The service uses `npm ci` and `npm start`; no secrets or database configuration are required for this in-memory MVP.
 
+Verified deployment: `https://betray-the-floor.onrender.com` (Render Web Service `srv-dccf49dbedkc73e03350`).
+
