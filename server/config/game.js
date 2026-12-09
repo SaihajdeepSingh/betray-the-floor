@@ -1,0 +1,13 @@
+module.exports = {
+  MAX_PLAYERS: 4,
+  MIN_PLAYERS: 2,
+  GRID_SIZE: 15,
+  TICK_RATE: 20,
+  STATE_RATE: 15,
+  PLAYER_SPEED: 4.3,
+  TILE_COLLAPSE_MS: 2000,
+  SWAP_INTERVAL_MS: 15000,
+  WINS_TO_MATCH: 3,
+  COLORS: ['#22d3ee', '#a855f7', '#facc15', '#fb7185']
+};
+

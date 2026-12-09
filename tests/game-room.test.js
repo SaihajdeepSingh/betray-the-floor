@@ -1,0 +1,33 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { GameRoom } = require('../server/game/GameRoom');
+const { RoomManager } = require('../server/rooms/RoomManager');
+
+test('room manager creates six-character room and rejects invalid joins', () => {
+  const manager = new RoomManager(); const created = manager.create('a', 'Alpha');
+  assert.match(created.room.code, /^[A-Z0-9]{6}$/); assert.equal(manager.join('NOPE', 'b', 'Beta').error, 'Room not found. Check the six-character code.');
+});
+test('room enforces unique names and four-player cap', () => {
+  const room = new GameRoom('ABC123', 'a'); assert.ok(room.addPlayer('a', 'Alpha').player);
+  assert.ok(room.addPlayer('b', 'alpha').error); room.addPlayer('b', 'Beta');room.addPlayer('c', 'Gamma');room.addPlayer('d', 'Delta');
+  assert.equal(room.addPlayer('e', 'Extra').error, 'This room is full.');
+});
+test('only host may start and a round requires two players', () => {
+  const room = new GameRoom('ABC123','a');room.addPlayer('a','Alpha'); assert.ok(room.startRound('a').error);room.addPlayer('b','Beta');
+  assert.ok(room.startRound('b').error);assert.deepEqual(room.startRound('a'),{});assert.equal(room.status,'playing');
+});
+test('a cracked tile collapses and eliminates its occupant', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const player=room.players.get('a');
+  player.x=4.5;player.y=4.5;room.crackTile(4,4,0);room.tick(2001);assert.equal(player.alive,false);
+});
+test('last survivor scores and simultaneous elimination draws', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');room.eliminate(room.players.get('b'));room.finishIfNeeded(1);assert.equal(room.roundWinnerId,'a');assert.equal(room.players.get('a').score,1);
+  room.startRound('a');room.eliminate(room.players.get('a'));room.eliminate(room.players.get('b'));room.finishIfNeeded(2);assert.equal(room.roundWinnerId,null);assert.equal(room.status,'roundOver');
+});
+test('swap retains the survivor positions as a permutation', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const before=[...room.players.values()].map(p=>`${p.x},${p.y}`);room.swapSurvivors(99);const after=[...room.players.values()].map(p=>`${p.x},${p.y}`);assert.deepEqual([...after].sort(),[...before].sort());assert.notEqual(after[0],before[0]);assert.equal(room.nextSwapAt,15099);
+});
+test('starting after a completed match clears match scores', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.players.get('a').score=3;room.status='matchOver';room.startRound('a');assert.equal(room.players.get('a').score,0);
+});
+
