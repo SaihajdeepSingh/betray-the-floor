@@ -2,13 +2,14 @@
 
 ## Current work
 
-Movement feedback/reliability is IMPLEMENTED and automated verification passes. Browser two-client verification remains pending because the local browser surface cannot reach the sandboxed server process.
+Lobby clarity is IMPLEMENTED after a local test showed a solo lobby being mistaken for a frozen round. Movement feedback/reliability is implemented and automated verification passes.
 
 | Area | Status | Files |
 |---|---|---|
 | Foundation | IMPLEMENTED | package.json, package-lock.json, server entry, static client |
 | Rooms/shared state | IMPLEMENTED | server/rooms/RoomManager.js, server/game/GameRoom.js |
 | Movement/tile survival | VERIFIED | Server held-input movement test passes; client now exposes key/focus feedback. |
+| Lobby readiness feedback | IMPLEMENTED | Solo lobby gives an explicit two-player requirement; player circles render only in a live round. |
 | Scores/restart/disconnect | IMPLEMENTED | server/game/GameRoom.js, server/app.js |
 | Swaps/HUD/Canvas | IMPLEMENTED | GameRoom.js, client/js/renderer.js, client/js/main.js |
 | Automated tests | VERIFIED | `npm test`: 9 passed, 0 failed. |

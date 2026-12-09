@@ -13,3 +13,7 @@
 
 Follow the two-tab test in README. On joining, the green text says `Controls armed`. When any movement key is held it must turn yellow and say `Moving: ...`; if it does not, click the arena and try again. Verify: invalid room error, host-only start, tile collapse at about two seconds, fall elimination, same-tick draw, score increment, restart, forced/normal disconnect, and 15-second swap. Manual verification is pending and must be done from a normal local browser session.
 
+## Lobby behavior
+
+A room with one player is intentionally a lobby: it cannot start a round or move a player. The arena now says exactly how many more players are needed and hides player circles until a round starts. This UI behavior was updated after a user report; the automated suite remains 9 passing tests, while a local two-tab visual confirmation is still pending.
+

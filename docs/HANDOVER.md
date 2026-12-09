@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. The movement feedback/reliability follow-up is complete: Canvas focus guidance, an active-key indicator, repeated held input delivery, and a server movement test were added. `npm test` now passes 9/9.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. The lobby-clarity follow-up is complete: a solo room visibly says another player must join, and player circles render only during a live round. `npm test` remains 9/9.
 
 ## Exact next task
 
-Manually confirm the movement indicator turns yellow and the player moves after pressing WASD or arrows. Record exact results, then conduct the full two-client check in README.
+Open a second browser tab (or device), join the room with its code and a different name, then have the host start the round. Manually confirm the movement indicator turns yellow and the player moves after pressing WASD or arrows. Record exact results, then conduct the full two-client check in README.
 
 ## Key files
 
