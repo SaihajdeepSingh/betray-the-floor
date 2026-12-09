@@ -4,6 +4,8 @@
 
 Two to four players enter a private room. Players use WASD or arrow keys to move continuously in a 15×15 floating arena. A safe tile becomes cracking when stepped on and collapses permanently two seconds later. Leaving the arena, entering a collapsed tile, or being on one as it collapses eliminates the player.
 
+The host may also begin a solo practice round. Practice ends when the player falls, gives no point, and is intended for learning the movement and collapse timing.
+
 The last living player earns one point. If every player is eliminated during the same simulation tick, the round is a draw. First to three points wins the match. The host starts/restarts rounds without recreating the room.
 
 ## Betrayal mechanic

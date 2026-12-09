@@ -12,9 +12,12 @@ test('room enforces unique names and four-player cap', () => {
   assert.ok(room.addPlayer('b', 'alpha').error); room.addPlayer('b', 'Beta');room.addPlayer('c', 'Gamma');room.addPlayer('d', 'Delta');
   assert.equal(room.addPlayer('e', 'Extra').error, 'This room is full.');
 });
-test('only host may start and a round requires two players', () => {
-  const room = new GameRoom('ABC123','a');room.addPlayer('a','Alpha'); assert.ok(room.startRound('a').error);room.addPlayer('b','Beta');
-  assert.ok(room.startRound('b').error);assert.deepEqual(room.startRound('a'),{});assert.equal(room.status,'playing');
+test('host may start solo practice while non-host is rejected', () => {
+  const room = new GameRoom('ABC123','a');room.addPlayer('a','Alpha');assert.deepEqual(room.startRound('a'),{});assert.equal(room.status,'playing');
+  room.addPlayer('b','Beta');assert.ok(room.startRound('b').error);
+});
+test('a solo practice round stays active until the player falls', () => {
+  const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.startRound('a');room.finishIfNeeded(1);assert.equal(room.status,'playing');room.eliminate(room.players.get('a'));room.finishIfNeeded(2);assert.equal(room.status,'roundOver');assert.equal(room.players.get('a').score,0);
 });
 test('a cracked tile collapses and eliminates its occupant', () => {
   const room=new GameRoom('ABC123','a');room.addPlayer('a','Alpha');room.addPlayer('b','Beta');room.startRound('a');const player=room.players.get('a');

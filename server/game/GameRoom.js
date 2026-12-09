@@ -32,7 +32,6 @@ class GameRoom {
 
   startRound(requesterId) {
     if (requesterId !== this.hostId) return { error: 'Only the room host can start a round.' };
-    if (this.players.size < C.MIN_PLAYERS) return { error: 'At least two players are required.' };
     if (this.status === 'matchOver') {
       for (const player of this.players.values()) player.score = 0;
     }
@@ -112,6 +111,7 @@ class GameRoom {
 
   finishIfNeeded(now) {
     const survivors = [...this.players.values()].filter((player) => player.alive);
+    if (this.players.size === 1 && survivors.length === 1) return;
     if (survivors.length > 1) return;
     this.status = 'roundOver';
     this.nextSwapAt = null;

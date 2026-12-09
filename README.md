@@ -22,6 +22,10 @@ Open `http://localhost:3000`. For development, use `npm run dev`.
 4. The host selects **Start round**. Use WASD or arrow keys; stay on non-collapsed tiles.
 5. Check that tiles crack then vanish, players fall when leaving the arena or standing on a collapsed tile, survivor score changes, and the host can start again.
 
+## Solo practice
+
+Create a room and press **Start round** without inviting anyone. Solo practice remains active until you fall; it ends as a no-point draw, so it does not affect a multiplayer match score.
+
 ## Separate devices on the same network
 
 1. Run `ipconfig` in PowerShell and find the host computer's IPv4 address (for example `192.168.1.25`).

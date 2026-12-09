@@ -2,11 +2,11 @@
 
 ## Current status
 
-Basic multiplayer MVP and the requested position-swap mechanic are implemented. The lobby-clarity follow-up is complete: a solo room visibly says another player must join, and player circles render only during a live round. `npm test` remains 9/9.
+Basic multiplayer MVP and the requested position-swap mechanic are implemented. Solo practice is complete: the host can start with one player; the solo round stays active until a fall and awards no score. `npm test` passes 10/10.
 
 ## Exact next task
 
-Open a second browser tab (or device), join the room with its code and a different name, then have the host start the round. Manually confirm the movement indicator turns yellow and the player moves after pressing WASD or arrows. Record exact results, then conduct the full two-client check in README.
+Manually run one solo practice round: start, press WASD/arrows, verify the yellow movement indicator and moving ball, then deliberately fall and confirm score remains 0. Afterwards conduct the full two-client check in README.
 
 ## Key files
 
